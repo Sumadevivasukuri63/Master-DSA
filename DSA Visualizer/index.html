@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Visual Master — Learn Data Structures & Algorithms Visually</title>
+<meta name="description" content="An interactive platform for learning Data Structures and Algorithms through live visualizations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader" id="loader">
+  <div class="loader-mark">
+    <span class="loader-bracket">[</span>
+    <span class="loader-dots"><i></i><i></i><i></i></span>
+    <span class="loader-bracket">]</span>
+  </div>
+  <p class="loader-text">building the structure…</p>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">
+      <span class="nav-logo-mark">&lt;/&gt;</span>
+      <span>DSA <strong>Visual Master</strong></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#structures" class="nav-link" data-section="structures">Structures</a>
+      <a href="#visualizers" class="nav-link" data-section="visualizers">Visualizers</a>
+      <a href="#algorithms" class="nav-link" data-section="algorithms">Algorithms</a>
+      <a href="#bigo" class="nav-link" data-section="bigo">Big O</a>
+      <a href="#roadmap" class="nav-link" data-section="roadmap">Roadmap</a>
+      <span class="nav-indicator" id="navIndicator"></span>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M10 2a8 8 0 105.29 14.29l4.7 4.7 1.42-1.41-4.7-4.7A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z" fill="currentColor"/></svg>
+        <span class="kbd-hint">/</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" id="themeIcon"><path d="M12 18a6 6 0 100-12 6 6 0 000 12zm0-16a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm0 18a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM4.22 4.22a1 1 0 011.41 0l.71.71a1 1 0 11-1.41 1.41l-.71-.71a1 1 0 010-1.41zm12.73 12.73a1 1 0 011.41 0l.71.71a1 1 0 11-1.41 1.41l-.71-.71a1 1 0 010-1.41zM1 12a1 1 0 011-1h1a1 1 0 110 2H2a1 1 0 01-1-1zm19 0a1 1 0 011-1h1a1 1 0 110 2h-1a1 1 0 01-1-1zM4.22 19.78a1 1 0 010-1.41l.71-.71a1 1 0 111.41 1.41l-.71.71a1 1 0 01-1.41 0zM16.95 6.34a1 1 0 010-1.41l.71-.71a1 1 0 111.41 1.41l-.71.71a1 1 0 01-1.41 0z" fill="currentColor"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SEARCH OVERLAY ============ -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M10 2a8 8 0 105.29 14.29l4.7 4.7 1.42-1.41-4.7-4.7A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z" fill="currentColor"/></svg>
+      <input type="text" id="searchInput" placeholder="Search structures, algorithms, complexities…" autocomplete="off">
+      <span class="search-esc">esc</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-stack" id="toastStack"></div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow reveal">Interactive · Visual · Free</p>
+    <h1 class="hero-title">
+      <span class="reveal-line" style="--d:0">Stop reading about</span>
+      <span class="reveal-line" style="--d:1">data structures.</span>
+      <span class="reveal-line hero-gradient-text" style="--d:2">Start seeing them move.</span>
+    </h1>
+    <p class="hero-subtitle reveal" style="--d:3">DSA Visual Master turns arrays, trees, stacks and sorts into things you can watch, break, and rebuild — one operation at a time.</p>
+    <div class="hero-actions reveal" style="--d:4">
+      <a href="#structures" class="btn btn-primary">Start Learning
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#roadmap" class="btn btn-ghost">Explore Roadmap</a>
+    </div>
+    <div class="hero-stats reveal" style="--d:5">
+      <div><strong>20+</strong><span>Structures &amp; Trees</span></div>
+      <div><strong>7</strong><span>Live Visualizers</span></div>
+      <div><strong>0</strong><span>Frameworks used</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span></span></div>
+</section>
+
+<!-- ============ STRUCTURES OVERVIEW ============ -->
+<section class="section" id="structures">
+  <div class="section-head">
+    <p class="eyebrow">01 — Foundations</p>
+    <h2>Every structure has a shape.<br>Learn the shape first.</h2>
+    <p class="section-lede">Linear structures store things in a line. Non-linear structures branch and connect. Pick a track below — each card opens into full theory, complexity, and real-world use.</p>
+  </div>
+
+  <div class="track-tabs">
+    <button class="track-tab is-active" data-track="linear">Linear Structures</button>
+    <button class="track-tab" data-track="nonlinear">Non-Linear Structures</button>
+  </div>
+
+  <div class="card-grid" id="linearGrid" data-track-panel="linear"></div>
+  <div class="card-grid is-hidden" id="nonlinearGrid" data-track-panel="nonlinear"></div>
+</section>
+
+<!-- topic detail modal -->
+<div class="modal-backdrop" id="topicModal">
+  <div class="modal-panel">
+    <button class="modal-close" id="topicModalClose">&times;</button>
+    <div id="topicModalBody"></div>
+  </div>
+</div>
+
+<!-- ============ VISUALIZERS ============ -->
+<section class="section section-alt" id="visualizers">
+  <div class="section-head">
+    <p class="eyebrow">02 — Hands On</p>
+    <h2>Don't imagine the operation.<br>Run it.</h2>
+    <p class="section-lede">Every visualizer below runs real, tiny implementations in your browser. Push, pop, insert, traverse — watch the state change live.</p>
+  </div>
+
+  <div class="viz-tabs" id="vizTabs">
+    <button class="viz-tab is-active" data-viz="array">Array</button>
+    <button class="viz-tab" data-viz="stack">Stack</button>
+    <button class="viz-tab" data-viz="queue">Queue</button>
+    <button class="viz-tab" data-viz="linkedlist">Linked List</button>
+    <button class="viz-tab" data-viz="tree">Binary Search Tree</button>
+  </div>
+
+  <div class="viz-panel-wrap">
+
+    <!-- ARRAY -->
+    <div class="viz-panel is-active" data-viz-panel="array">
+      <div class="viz-controls">
+        <div class="viz-field"><label>Value</label><input type="number" id="arrValue" placeholder="42"></div>
+        <div class="viz-field"><label>Index</label><input type="number" id="arrIndex" placeholder="optional"></div>
+        <button class="btn-sm btn-primary-sm" id="arrInsert">Insert</button>
+        <button class="btn-sm" id="arrDelete">Delete at index</button>
+        <button class="btn-sm" id="arrSearch">Search value</button>
+        <button class="btn-sm btn-danger-sm" id="arrClear">Clear</button>
+      </div>
+      <div class="viz-stage" id="arrStage"></div>
+      <p class="viz-status" id="arrStatus">Array is empty. Insert a value to begin.</p>
+    </div>
+
+    <!-- STACK -->
+    <div class="viz-panel" data-viz-panel="stack">
+      <div class="viz-controls">
+        <div class="viz-field"><label>Value</label><input type="number" id="stkValue" placeholder="42"></div>
+        <button class="btn-sm btn-primary-sm" id="stkPush">Push</button>
+        <button class="btn-sm" id="stkPop">Pop</button>
+        <button class="btn-sm" id="stkPeek">Peek</button>
+        <button class="btn-sm btn-danger-sm" id="stkClear">Clear</button>
+      </div>
+      <div class="viz-stage viz-stage-vertical" id="stkStage"></div>
+      <p class="viz-status" id="stkStatus">Stack is empty. LIFO — last in, first out.</p>
+    </div>
+
+    <!-- QUEUE -->
+    <div class="viz-panel" data-viz-panel="queue">
+      <div class="viz-controls">
+        <div class="viz-field"><label>Value</label><input type="number" id="qValue" placeholder="42"></div>
+        <button class="btn-sm btn-primary-sm" id="qEnqueue">Enqueue</button>
+        <button class="btn-sm" id="qDequeue">Dequeue</button>
+        <button class="btn-sm" id="qFront">Front</button>
+        <button class="btn-sm btn-danger-sm" id="qClear">Clear</button>
+      </div>
+      <div class="viz-stage" id="qStage"></div>
+      <p class="viz-status" id="qStatus">Queue is empty. FIFO — first in, first out.</p>
+    </div>
+
+    <!-- LINKED LIST -->
+    <div class="viz-panel" data-viz-panel="linkedlist">
+      <div class="viz-controls">
+        <div class="viz-field"><label>Value</label><input type="number" id="llValue" placeholder="42"></div>
+        <button class="btn-sm btn-primary-sm" id="llInsertHead">Insert at head</button>
+        <button class="btn-sm btn-primary-sm" id="llInsertTail">Insert at tail</button>
+        <button class="btn-sm" id="llDelete">Delete value</button>
+        <button class="btn-sm btn-danger-sm" id="llClear">Clear</button>
+      </div>
+      <div class="viz-stage" id="llStage"></div>
+      <p class="viz-status" id="llStatus">List is empty. Each node points to the next.</p>
+    </div>
+
+    <!-- TREE -->
+    <div class="viz-panel" data-viz-panel="tree">
+      <div class="viz-controls">
+        <div class="viz-field"><label>Value</label><input type="number" id="treeValue" placeholder="42"></div>
+        <button class="btn-sm btn-primary-sm" id="treeInsert">Insert</button>
+        <button class="btn-sm" id="treeSearch">Search</button>
+        <button class="btn-sm" id="treeInorder">Inorder traversal</button>
+        <button class="btn-sm btn-danger-sm" id="treeClear">Clear</button>
+      </div>
+      <svg class="viz-stage tree-stage" id="treeStage" viewBox="0 0 800 360"></svg>
+      <p class="viz-status" id="treeStatus">Tree is empty. Insert values to build a BST.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ALGORITHMS ============ -->
+<section class="section" id="algorithms">
+  <div class="section-head">
+    <p class="eyebrow">03 — Motion</p>
+    <h2>Sorting is just swapping,<br>over and over, with a rule.</h2>
+    <p class="section-lede">Pick an algorithm, set a speed, and watch the rule play out on a randomized bar chart.</p>
+  </div>
+
+  <div class="algo-layout">
+    <div class="algo-list" id="algoList">
+      <button class="algo-item is-active" data-algo="bubble">Bubble Sort</button>
+      <button class="algo-item" data-algo="selection">Selection Sort</button>
+      <button class="algo-item" data-algo="insertion">Insertion Sort</button>
+      <button class="algo-item" data-algo="merge">Merge Sort</button>
+      <button class="algo-item" data-algo="quick">Quick Sort</button>
+      <button class="algo-item" data-algo="linearsearch">Linear Search</button>
+      <button class="algo-item" data-algo="binarysearch">Binary Search</button>
+    </div>
+
+    <div class="algo-stage-card">
+      <div class="algo-stage-head">
+        <div>
+          <h3 id="algoTitle">Bubble Sort</h3>
+          <p id="algoDesc" class="muted-text"></p>
+        </div>
+        <div class="algo-complexity" id="algoComplexity"></div>
+      </div>
+
+      <div class="algo-bars" id="algoBars"></div>
+
+      <div class="algo-transport">
+        <button class="icon-btn-sm" id="algoReset" aria-label="Reset/Shuffle">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 4v6h6M20 20v-6h-6M5.64 9a8 8 0 0114.32 1M18.36 15a8 8 0 01-14.32-1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn-sm" id="algoPlay" aria-label="Play">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 4l14 8-14 8V4z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn-sm" id="algoPause" aria-label="Pause">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" fill="currentColor"/></svg>
+        </button>
+        <div class="speed-control">
+          <label>Speed</label>
+          <input type="range" id="algoSpeed" min="1" max="10" value="5">
+        </div>
+        <p class="algo-step-count"><span id="algoComparisons">0</span> comparisons</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIG O ============ -->
+<section class="section section-alt" id="bigo">
+  <div class="section-head">
+    <p class="eyebrow">04 — Cost</p>
+    <h2>Every operation has a price.<br>Big O is the price tag.</h2>
+    <p class="section-lede">As input size n grows, how does the work grow? Hover a card to see its growth curve.</p>
+  </div>
+
+  <div class="bigo-grid" id="bigoGrid"></div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="section" id="roadmap">
+  <div class="section-head">
+    <p class="eyebrow">05 — Path</p>
+    <h2>A sequence that<br>actually has an order.</h2>
+    <p class="section-lede">This is the order most people learn DSA in — each stage leans on the one before it. Click a stage to mark it done.</p>
+  </div>
+
+  <div class="roadmap-timeline" id="roadmapTimeline"></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p>DSA Visual Master — built with HTML, CSS and vanilla JavaScript. No frameworks, no backend.</p>
+    <p class="footer-sub">Keep pressing the buttons. That's the whole method.</p>
+  </div>
+</footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
